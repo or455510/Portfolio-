@@ -12,6 +12,8 @@ import food from '../images/food.png'
 import foodhaver from '../images/foodhaver.png'
 import duh from '../images/duh.png'
 import duhhaver from '../images/duhhaver.png'
+import myprotofolio from '../images/myprotofolio.png'
+import myprotofoliohaver from '../images/myprotofoliohaver.png'
 
 export const webprojects = [
     {
@@ -58,7 +60,7 @@ export const webprojects = [
     },
     {
         name: "Prtofolio  Website",
-        img: [duh, duhhaver],
+        img: [myprotofolio, myprotofoliohaver],
         link: "#",
         github: "https://github.com/or455510/DUH.git",
     },
