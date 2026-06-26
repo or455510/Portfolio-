@@ -1,70 +1,90 @@
-# Getting Started with Create React App
+# Omar Ramadan — Developer Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A responsive Full Stack Developer portfolio built with React, Tailwind CSS, and
+Framer Motion. It includes filterable project case studies, a lightweight
+CSS-based 3D hero visual, grouped technical skills, and an EmailJS contact form.
 
-## Available Scripts
+## Run locally
 
-In the project directory, you can run:
+```bash
+npm install
+npm start
+```
 
-### `npm start`
+Create a production build with:
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+npm run build
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Contact form
 
-### `npm test`
+Copy `.env.example` to `.env.local` and provide the EmailJS service, template,
+and public key:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```env
+REACT_APP_EMAILJS_SERVICE_ID=your_service_id
+REACT_APP_EMAILJS_TEMPLATE_ID=your_template_id
+REACT_APP_EMAILJS_PUBLIC_KEY=your_public_key
+```
 
-### `npm run build`
+The EmailJS template should use these form variables:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- `{{from_name}}`
+- `{{from_email}}`
+- `{{from_subject}}`
+- `{{message}}`
+- `{{to_email}}`
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Set the template recipient to `or455510@gmail.com`. EmailJS public keys are safe
+to use in frontend applications; never add an email account password or private
+service credential to this repository.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Add or edit projects
 
-### `npm run eject`
+Project content lives in `src/constants/myprojects.js`. Add a new object to the
+`webprojects` array and import its screenshots at the top of that file.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Each project supports:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- `name`, `summary`, and full case-study copy
+- `images`
+- `stack`
+- one or more filter `categories`
+- optional `github` link
+- optional `featured: true`
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Use an existing project object as the template. Keep screenshots compressed and
+prefer WebP or AVIF for new assets.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## CV download
 
-## Learn More
+Place the real PDF at:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```text
+public/cv/Omar-Ramadan-CV.pdf
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Until that exact file exists, the portfolio shows a disabled “CV coming soon”
+control rather than a broken link. No code change is required after adding the
+PDF.
 
-### Code Splitting
+## Animation
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+GSAP and ScrollTrigger power the page-load, section reveal, stagger, navbar,
+and subtle hero parallax animations. Framer Motion remains responsible for
+interactive layout transitions such as project filtering and the project modal.
+Animations are scoped and cleaned up per component and respect the user’s
+reduced-motion preference.
 
-### Analyzing the Bundle Size
+## Automated portfolio demo
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Run `npm run demo:record` to create a Playwright-recorded 1080p walkthrough,
+section screenshots, an HTML report, and a trace. The walkthrough fills the
+contact form with demo data but never submits it.
 
-### Making a Progressive Web App
+Run `npm run demo:headed` to watch the same automated presentation in a visible
+Chromium window while OBS Studio records it.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+See `DEMO_RECORDING.md` for OBS Studio, Microsoft Clipchamp, LinkedIn duration,
+caption, and text-overlay recommendations.

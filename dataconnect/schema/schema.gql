@@ -1,0 +1,45 @@
+type User @table {
+  displayName: String!
+  email: String!
+  createdAt: Timestamp!
+  photoUrl: String
+  currencyPreference: String
+}
+
+type Portfolio @table {
+  user: User!
+  name: String!
+  createdAt: Timestamp!
+  description: String
+}
+
+type Asset @table {
+  name: String!
+  symbol: String!
+  assetType: String!
+  industry: String
+  sector: String
+  notes: String
+}
+
+type Holding @table {
+  portfolio: Portfolio!
+  asset: Asset!
+  quantity: Float!
+  averageCost: Float!
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+}
+
+type Transaction @table {
+  portfolio: Portfolio!
+  asset: Asset!
+  user: User!
+  transactionType: String!
+  quantity: Float!
+  price: Float!
+  transactionDate: Timestamp!
+  createdAt: Timestamp!
+  fees: Float
+  notes: String
+}

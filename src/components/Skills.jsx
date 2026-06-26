@@ -1,68 +1,143 @@
-import React, { useEffect, useState } from 'react';
-import { experience, skills } from '../constants/myprojects.js'
-import { motion } from "framer-motion";
+import { useLayoutEffect, useRef } from "react";
+import {
+  SiBootstrap,
+  SiCss3,
+  SiGit,
+  SiHtml5,
+  SiJavascript,
+  SiLaravel,
+  SiMysql,
+  SiPhp,
+  SiPostman,
+  SiReact,
+  SiTailwindcss,
+} from "react-icons/si";
+import { skillGroups } from "../constants/myprojects";
+import { gsap, ScrollTrigger } from "../lib/gsap";
 
+const techIcons = [
+  { label: "Laravel", icon: SiLaravel },
+  { label: "React", icon: SiReact },
+  { label: "JavaScript", icon: SiJavascript },
+  { label: "PHP", icon: SiPhp },
+  { label: "MySQL", icon: SiMysql },
+  { label: "HTML5", icon: SiHtml5 },
+  { label: "CSS3", icon: SiCss3 },
+  { label: "Tailwind", icon: SiTailwindcss },
+  { label: "Bootstrap", icon: SiBootstrap },
+  { label: "Git", icon: SiGit },
+  { label: "Postman", icon: SiPostman },
+];
 
-export default function SkillsExperience() {
-    const [updateTextPosition,setUpdateTextPosition] = useState(false)
-    useEffect(() => {
-            const updateProjects = () => {
-                const isMobile = window.innerWidth < 768;
-                if(isMobile){
-                    setUpdateTextPosition(true);
-                } else{
-                    setUpdateTextPosition(false)
-                }
-            };
-            updateProjects();
-            window.addEventListener('resize', updateProjects);
-            return () => {
-                window.removeEventListener('resize', updateProjects);
-            };
-        }, []);
-    return (
-        <div className="relative bg-black text-white px-6 py-12 md:px-20 lg:px-32 flex flex-col items-center overflow-hidden">
-            <div className="absolute top-[80%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 bg-white/20 rounded-full blur-3xl z-0"></div>
-            <h2 className="text-center text-xs uppercase tracking-widest text-white/60 mb-8 flex items-center gap-2">
-                <div className="bg-white/70 h-[1px] w-[25px]"></div>
-                Skills & Experience
-                <div className="bg-white/70 h-[1px] w-[25px]"></div>
-            </h2>
+export default function Skills() {
+  const sectionRef = useRef(null);
 
-            <motion.div
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.4 }}
-                className="flex flex-wrap justify-center gap-3 mb-12 max-w-3xl bg-white/5 px-4 py-6 rounded-lg">
-                {skills.map((skill, idx) => (
-                    <span
-                        key={idx}
-                        className="bg-black text-xs px-4  text-white/60 py-2 rounded-md hover:bg-zinc-800 hover:text-white transition"
-                    >
-                        {skill}
-                    </span>
-                ))}
-            </motion.div>
+  useLayoutEffect(() => {
+    const context = gsap.context(() => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-            {/* <motion.div
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5 }}
-                className="max-w-3xl w-full">
-                <table className="w-full border-separate border-spacing-0 text-xs">
-                    <tbody>
-                        {experience.map((item, idx) => (
-                            <tr key={idx}>
-                                <td className="py-4 pr-4 text-white/60 text-left align-top w-[40%] border-b border-white/10 h-[70px]">{item.role}</td>
-                                <td className={`py-4 pr-4 text-white/60 ${updateTextPosition ? 'text-center' : 'text-left'} align-top w-[30%] border-b border-white/10 h-[70px]`}>{item.company}</td>
-                                <td className="py-4 text-white/60 text-right align-top w-[30%] border-b border-white/10 h-[70px]">{item.duration}</td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </motion.div> */}
+      gsap.fromTo(
+        ".skills-title-reveal",
+        { autoAlpha: 0, y: 60 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.95,
+          stagger: 0.14,
+          ease: "power4.out",
+          clearProps: "transform,opacity,visibility",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 76%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+      gsap.fromTo(
+        ".skill-group",
+        { autoAlpha: 0, y: 68, rotateX: 7 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          rotateX: 0,
+          duration: 0.85,
+          stagger: 0.14,
+          ease: "power3.out",
+          clearProps: "transform,opacity,visibility",
+          scrollTrigger: {
+            trigger: ".skills-grid",
+            start: "top 78%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+      gsap.fromTo(
+        ".tech-icon",
+        { autoAlpha: 0, y: 28, scale: 0.9 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.55,
+          stagger: 0.055,
+          ease: "back.out(1.4)",
+          clearProps: "transform,opacity,visibility",
+          scrollTrigger: {
+            trigger: ".tech-strip",
+            start: "top 84%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+
+      ScrollTrigger.refresh();
+    }, sectionRef);
+
+    return () => context.revert();
+  }, []);
+
+  return (
+    <section ref={sectionRef} id="skills" className="section-shell border-y border-white/[0.06]">
+      <div className="site-container py-24 sm:py-28">
+        <div className="section-heading-grid">
+          <div className="skills-title-reveal">
+            <p className="section-kicker">Technical toolkit</p>
+            <h2 className="section-title">The tools behind the work.</h2>
+          </div>
+          <p className="section-lead skills-title-reveal">
+            I choose technology based on the product—not the trend. My core
+            stack is built around modern React interfaces and structured
+            Laravel applications.
+          </p>
         </div>
-    );
+
+        <div className="skills-grid mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {skillGroups.map((group, index) => (
+            <article
+              key={group.title}
+              className="skill-group"
+            >
+              <span className="skill-index">0{index + 1}</span>
+              <h3>{group.title}</h3>
+              <p>{group.description}</p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {group.skills.map((skill) => (
+                  <span key={skill} className="tech-badge">{skill}</span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="tech-strip" aria-label="Primary technologies">
+          {techIcons.map(({ label, icon: Icon }) => (
+            <div key={label} className="tech-icon">
+              <Icon />
+              <span>{label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }

@@ -1,0 +1,38 @@
+query AllUsers @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  users {
+    id
+    displayName
+    email
+    createdAt
+    photoUrl
+    currencyPreference
+  }
+}
+
+query UserPortfolios($userId: UUID!) @auth(level: USER) {
+  portfolios(where: { userId: { eq: $userId } }) {
+    id
+    name
+    description
+    createdAt
+    user {
+      displayName
+    }
+  }
+}
+
+mutation AddNewAsset($name: String!, $symbol: String!, $assetType: String!) @auth(level: USER) {
+  asset_insert(data: { name: $name, symbol: $symbol, assetType: $assetType }) {
+    id
+  }
+}
+
+query AssetsByType($assetType: String!) @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  assets(where: { assetType: { eq: $assetType } }) {
+    id
+    name
+    symbol
+    industry
+    sector
+  }
+}

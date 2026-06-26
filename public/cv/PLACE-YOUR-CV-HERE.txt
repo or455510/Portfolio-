@@ -1,0 +1,7 @@
+Place your real CV in this folder with this exact filename:
+
+Omar-Ramadan-CV.pdf
+
+The portfolio checks for /cv/Omar-Ramadan-CV.pdf automatically. Once the real
+PDF is present, the hero and About section buttons become working download
+links without any code changes.
