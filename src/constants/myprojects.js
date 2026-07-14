@@ -17,10 +17,17 @@ import space from "../images/duh.png";
 import spaceHover from "../images/duhhaver.png";
 import portfolio from "../images/myprotofolio.png";
 import portfolioHover from "../images/myprotofoliohaver.png";
+import technovaHome from "../images/technova-home.png";
+import technovaProductDetails from "../images/technova-product-details.png";
+import novaStorefront from "../images/nova-storefront.png";
+import rivaHome from "../images/riva-home.png";
+import rivaLogin from "../images/riva-login.png";
 
 export const projectCategories = [
   "All",
   "Laravel",
+  "Full Stack",
+  "Healthcare",
   "React",
   "E-commerce",
   "Frontend",
@@ -30,6 +37,120 @@ export const projectCategories = [
 ];
 
 export const webprojects = [
+  {
+    id: "riva-healthcare-platform",
+    name: "Riva - Integrated Healthcare Platform",
+    summary:
+      "A full-stack healthcare platform that helps patients connect with specialists, manage appointments, access dashboards, and use AI-assisted health workflows.",
+    overview:
+      "Riva is an integrated healthcare platform built with an Angular frontend and Laravel backend. The project combines a polished healthcare landing experience with authentication, dashboards, appointments, doctor and caregiver workflows, chat and call features, medication reminders, emergency alerts, reports, notifications, and an AI assistant layer confirmed in the source structure.",
+    features: [
+      "Responsive healthcare landing page and authentication screens",
+      "Patient dashboard and profile workflows",
+      "Appointment booking and appointment details",
+      "Doctor, caregiver, hospital, and disease management controllers",
+      "Chat, group chat, and call-related workflows",
+      "Medication and medication reminder workflows",
+      "Emergency alerts, notifications, reports, and daily status tracking",
+      "AI assistant integration using the Google Generative AI package",
+    ],
+    responsibilities: [
+      "Built and organized the Angular healthcare frontend screens and reusable UI flows.",
+      "Developed Laravel backend workflows for appointments, doctors, caregivers, medication, reports, alerts, and notifications.",
+      "Implemented authentication-related screens and dashboard access flows.",
+      "Connected healthcare domain features across frontend components and backend controllers.",
+      "Worked with real-time communication tooling and AI assistant functionality confirmed in the project dependencies.",
+      "Improved the landing and login presentation for a clean, trustworthy healthcare experience.",
+    ],
+    challenge:
+      "Combining many healthcare workflows - appointments, users, caregivers, chat, calls, alerts, reminders, reports, and AI support - inside a structure that remains understandable and expandable.",
+    result:
+      "A substantial full-stack healthcare system with a modern Angular interface, Laravel API foundation, and practical healthcare modules suitable for a graduation-level product showcase.",
+    images: [rivaHome, rivaLogin],
+    imageAlt: "Riva integrated healthcare platform home page",
+    galleryAlts: [
+      "Riva integrated healthcare platform home page",
+      "Riva healthcare sign in screen",
+    ],
+    stack: ["Angular", "Laravel 11", "PHP", "Sanctum", "Reverb", "Tailwind CSS", "Gemini AI"],
+    categories: ["Full Stack", "Healthcare", "Laravel", "Frontend", "Backend"],
+    featured: true,
+  },
+  {
+    id: "technova-electronics-commerce",
+    name: "TechNova - Electronics E-Commerce Platform",
+    summary:
+      "A Laravel electronics store built for browsing, searching, and purchasing smartphones, laptops, gaming devices, accessories, and computer hardware.",
+    overview:
+      "TechNova is a full-stack electronics e-commerce platform built to deliver a modern shopping experience for technology products. The application includes storefront browsing, category discovery, product details, search, cart workflows, checkout routes, reviews, authentication, and admin-side product, category, order, user, and review management routes confirmed in the source code.",
+    features: [
+      "Responsive electronics storefront",
+      "Dynamic product and category browsing",
+      "Product search and product details pages",
+      "Shopping cart, quantity updates, checkout, and order success flow",
+      "Wishlist-focused customer experience in the UI",
+      "Login and registration workflows",
+      "Product ratings and review submission route",
+      "Admin routes for orders, categories, products, users, and reviews",
+    ],
+    responsibilities: [
+      "Developed and organized dynamic storefront pages.",
+      "Implemented product and category browsing workflows.",
+      "Built product details, cart, wishlist, search, and authentication interfaces.",
+      "Connected dynamic product data and image assets.",
+      "Improved responsive behavior and navigation across devices.",
+      "Worked on backend and database-driven commerce workflows confirmed in the Laravel routes.",
+    ],
+    challenge:
+      "Connecting a polished electronics storefront with practical commerce flows while keeping product discovery, cart actions, and admin management routes organized.",
+    result:
+      "A complete Laravel commerce foundation with customer-facing shopping flows and admin-ready product, category, order, user, and review management structure.",
+    images: [technovaHome, technovaProductDetails],
+    imageAlt: "TechNova electronics e-commerce home page",
+    galleryAlts: [
+      "TechNova electronics e-commerce home page",
+      "TechNova Samsung product details page",
+    ],
+    stack: ["Laravel 11", "PHP", "Blade", "MySQL", "Bootstrap", "Sass", "Vite"],
+    categories: ["Laravel", "Full Stack", "E-commerce", "Backend"],
+    featured: true,
+  },
+  {
+    id: "nova-modular-commerce",
+    name: "Nova - Modular E-Commerce Platform",
+    summary:
+      "A Laravel 12 modular e-commerce platform with an Arabic RTL storefront, admin dashboard, product management, carts, wishlists, and orders.",
+    overview:
+      "Nova is a full e-commerce platform developed with Laravel 12 and a modular architecture. Its codebase is organized around dedicated modules for storefront, catalog, cart, wishlist, orders, admin, authentication, reviews, coupons, accounts, and core workflows, making the project easier to maintain, expand, and work on as a team.",
+    features: [
+      "Laravel modular architecture using nwidart/laravel-modules",
+      "Responsive Arabic RTL storefront",
+      "Dynamic product and category browsing",
+      "Product details and product listing pages",
+      "Shopping cart and wishlist modules",
+      "Authentication and account workflows",
+      "Admin dashboard with products, categories, orders, inventory, reviews, coupons, and analytics views",
+      "Database migrations, seeders, reusable Blade views, and upload folders for product/category/banner images",
+    ],
+    responsibilities: [
+      "Designed and developed the Laravel 12 modular project structure.",
+      "Built product, category, order, cart, and wishlist workflows.",
+      "Developed the Admin Dashboard and management features visible in the module structure.",
+      "Implemented authentication, authorization packages, migrations, and seeders.",
+      "Created reusable Blade views and responsive interfaces.",
+      "Implemented dynamic image handling through organized upload directories.",
+    ],
+    challenge:
+      "Structuring a larger commerce project so storefront, catalog, cart, orders, wishlist, admin, and account features can evolve independently without becoming tightly coupled.",
+    result:
+      "A scalable Laravel 12 commerce codebase with clear module boundaries, Arabic storefront support, and management workflows ready for future expansion.",
+    images: [novaStorefront],
+    imageAlt: "Nova Arabic e-commerce storefront categories",
+    galleryAlts: ["Nova Arabic e-commerce storefront categories"],
+    stack: ["Laravel 12", "PHP", "MySQL", "Blade", "JavaScript", "Bootstrap", "Vite"],
+    categories: ["Laravel", "Full Stack", "E-commerce", "Backend"],
+    featured: true,
+  },
   {
     id: "laravel-commerce",
     name: "Laravel E-commerce Platform",
@@ -166,9 +287,9 @@ export const webprojects = [
   },
   {
     id: "cafe-brand",
-    name: "Black Horse Café",
+    name: "Black Horse CafÃƒÆ’Ã‚Â©",
     summary:
-      "A dark, atmospheric café website concept designed to communicate brand character and make menu discovery feel inviting.",
+      "A dark, atmospheric cafÃƒÆ’Ã‚Â© website concept designed to communicate brand character and make menu discovery feel inviting.",
     overview:
       "A hospitality-focused landing experience that uses strong imagery and simple content hierarchy to create a distinct brand mood.",
     features: [
@@ -180,16 +301,16 @@ export const webprojects = [
     challenge:
       "Building a distinctive mood without allowing decorative styling to overpower the content.",
     result:
-      "A focused small-business concept suitable for a café, restaurant, or local hospitality brand.",
+      "A focused small-business concept suitable for a cafÃƒÆ’Ã‚Â©, restaurant, or local hospitality brand.",
     images: [blackHorse, blackHorse],
     stack: ["HTML", "CSS", "JavaScript"],
     categories: ["Frontend", "JavaScript"],
   },
   {
     id: "cafe-website",
-    name: "Modern Café Website",
+    name: "Modern CafÃƒÆ’Ã‚Â© Website",
     summary:
-      "A responsive café concept focused on clear calls to action, product imagery, and a warm customer-facing experience.",
+      "A responsive cafÃƒÆ’Ã‚Â© concept focused on clear calls to action, product imagery, and a warm customer-facing experience.",
     overview:
       "A frontend project exploring the structure of a modern hospitality site, from hero messaging to product presentation.",
     features: [

@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect } from "react";
-import { FaArrowRight, FaGithub, FaXmark } from "react-icons/fa6";
+import { FaArrowRight, FaGithub, FaXmark, FaUpRightFromSquare } from "react-icons/fa6";
 
 export default function ProjectModal({ project, onClose }) {
   useEffect(() => {
@@ -19,6 +19,8 @@ export default function ProjectModal({ project, onClose }) {
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [project, onClose]);
+
+  const gallery = project?.images || [];
 
   return (
     <AnimatePresence>
@@ -53,7 +55,12 @@ export default function ProjectModal({ project, onClose }) {
             </button>
 
             <div className="modal-image">
-              <img src={project.images[1] || project.images[0]} alt={`${project.name} preview`} />
+              <img
+                src={gallery[0]}
+                alt={project.imageAlt || `${project.name} preview`}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
 
             <div className="p-6 sm:p-8">
@@ -61,7 +68,31 @@ export default function ProjectModal({ project, onClose }) {
               <h2 id="project-modal-title" className="mt-2 text-2xl font-semibold sm:text-3xl">
                 {project.name}
               </h2>
-              <p className="mt-4 leading-7 text-slate-400">{project.overview}</p>
+
+              <div className="mt-4 flex flex-wrap gap-2">
+                {project.categories.map((category) => (
+                  <span key={category} className="tech-badge">{category}</span>
+                ))}
+              </div>
+
+              <p className="mt-5 leading-7 text-slate-400">{project.overview}</p>
+
+              {gallery.length > 1 && (
+                <div className="mt-7">
+                  <h3 className="modal-subtitle">Screenshots</h3>
+                  <div className="modal-gallery mt-3">
+                    {gallery.map((image, index) => (
+                      <img
+                        key={image}
+                        src={image}
+                        alt={project.galleryAlts?.[index] || `${project.name} screenshot ${index + 1}`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <div className="mt-7 grid gap-7 sm:grid-cols-2">
                 <div>
@@ -71,6 +102,14 @@ export default function ProjectModal({ project, onClose }) {
                   </ul>
                 </div>
                 <div className="space-y-6">
+                  {project.responsibilities?.length > 0 && (
+                    <div>
+                      <h3 className="modal-subtitle">My responsibilities</h3>
+                      <ul className="feature-list">
+                        {project.responsibilities.map((item) => <li key={item}>{item}</li>)}
+                      </ul>
+                    </div>
+                  )}
                   <div>
                     <h3 className="modal-subtitle">Challenge</h3>
                     <p className="mt-2 text-sm leading-6 text-slate-400">{project.challenge}</p>
@@ -92,6 +131,11 @@ export default function ProjectModal({ project, onClose }) {
                 {project.github && (
                   <a href={project.github} target="_blank" rel="noreferrer" className="button button-primary">
                     <FaGithub /> View code
+                  </a>
+                )}
+                {project.live && (
+                  <a href={project.live} target="_blank" rel="noreferrer" className="button button-primary">
+                    <FaUpRightFromSquare /> Live demo
                   </a>
                 )}
                 <a href="#contact" onClick={onClose} className="button button-secondary">

@@ -118,7 +118,7 @@ export default function Projects() {
                 >
                   <img
                     src={project.images[0]}
-                    alt={`${project.name} interface`}
+                    alt={project.imageAlt || `${project.name} interface`}
                     loading="lazy"
                     decoding="async"
                   />

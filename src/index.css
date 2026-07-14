@@ -801,6 +801,22 @@ textarea:focus-visible {
   object-position: top;
 }
 
+
+.modal-gallery {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.modal-gallery img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: #111827;
+  object-fit: cover;
+  object-position: top;
+}
 .modal-subtitle {
   color: #e2e8f0;
   font-size: 13px;
