@@ -25,7 +25,9 @@
     "demo:headed": "playwright test tests/demo.spec.js --project=demo-chromium --headed",
     "demo:report": "playwright show-report artifacts/playwright-report",
     "demo:trace": "node scripts/open-demo-trace.js",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "deploy": "npm run build && wrangler deploy",
+    "preview": "npm run build && wrangler dev"
   },
   "eslintConfig": {
     "extends": [
@@ -48,6 +50,7 @@
   "devDependencies": {
     "@playwright/test": "^1.53.1",
     "@testing-library/react": "^13.4.0",
-    "tailwindcss": "^3.4.17"
+    "tailwindcss": "^3.4.17",
+    "wrangler": "^4.110.0"
   }
 }
